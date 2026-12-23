@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap');
+
+:root { --indigo: #1f2566; --or: #f2b21b; --rose: #b8325f; --fond: #f4f5fb; --trait: #e3e5f1; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Figtree, system-ui, sans-serif; background: var(--fond); color: var(--indigo); }
+h1, h2, strong, .logo { font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
+h1 { font-size: 1.3rem; margin: 0; }
+h2 { font-size: 1.15rem; margin: 0 0 16px; }
+
+header { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 16px max(16px, calc((100% - 1040px) / 2)); background: white; }
+header p { margin: 0; font-size: .9rem; opacity: .7; }
+.marque { display: flex; gap: 12px; align-items: center; }
+.logo { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--indigo); color: var(--or); font-weight: 800; }
+/* Bande inspirée des tissus tissés */
+.bande { height: 14px; background: repeating-linear-gradient(90deg, var(--indigo) 0 28px, var(--or) 28px 42px, var(--rose) 42px 50px, var(--or) 50px 64px); }
+
+main { max-width: 1072px; margin: auto; padding: 24px 16px; }
+.bonjour { font-size: 1.7rem; }
+.resume { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; }
+.solde { background: var(--indigo); color: white; padding: 24px; border-radius: 20px; }
+.solde p { margin: 0; }
+.solde strong { display: block; margin: 8px 0; font-size: clamp(2rem, 6vw, 3.2rem); color: var(--or); }
+.chiffre { background: white; border: 1px solid var(--trait); border-radius: 20px; padding: 24px; }
+.chiffre strong { display: block; font-size: 2.6rem; color: var(--rose); }
+
+form, section:not(.solde) { background: white; border: 1px solid var(--trait); border-radius: 16px; padding: 20px; margin-top: 20px; }
+form { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+form h2, form p { grid-column: 1 / -1; }
+label { display: block; margin-bottom: 14px; font-weight: 600; font-size: .9rem; }
+input, select, button { font: inherit; padding: 11px 14px; border-radius: 10px; border: 1px solid #c9cce0; background: white; color: inherit; }
+label input, label select { display: block; width: 100%; margin-top: 6px; }
+input:focus, select:focus, button:focus { outline: 3px solid var(--or); }
+button { grid-column: 1 / -1; justify-self: start; background: var(--indigo); color: white; border: 0; font-weight: 600; cursor: pointer; }
+button:hover { background: var(--rose); }
+
+.defile { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--trait); white-space: nowrap; }
+th { background: var(--fond); }
+td:last-child, th:last-child { text-align: right; font-weight: 600; }
+tbody tr:hover { background: #fff8e6; }
+.erreur { color: #b00020; }
+.succes { color: #126b2f; }
+footer { text-align: center; padding: 24px 16px; font-size: .9rem; opacity: .7; }
+
+@media (max-width: 640px) {
+  .resume { grid-template-columns: 1fr 1fr; }
+  .solde { grid-column: 1 / -1; }
+  form { grid-template-columns: 1fr; }
+}
